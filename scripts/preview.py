@@ -40,4 +40,4 @@ if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 3227
     handler = functools.partial(Handler, directory=str(REPO / "site"))
     print("http://localhost:%d/  (CSP: %s)" % (port, CSP), flush=True)
-    http.server.ThreadingHTTPServer(("127.0.0.1", port), handler).serve_forever()
+    http.server.ThreadingHTTPServer(("0.0.0.0", port), handler).serve_forever()
